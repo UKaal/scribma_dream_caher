@@ -1,13 +1,14 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
+const gemini = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+
 // Call Gemini API for dream interpretation
 export async function getDreamInterpretation(dreamText) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
+
+  if (!process.env.GEMINI_API_KEY) {
     throw new Error('Server misconfigured: GEMINI_API_KEY is missing');
   }
 
-  const gemini = new GoogleGenerativeAI(apiKey);
   const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
   
   try {

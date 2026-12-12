@@ -1,6 +1,6 @@
 # Dream Journal App
 
-A full-stack web application that allows users to record their dreams and receive AI-powered interpretations using Google Gemini.
+A full-stack web application that allows users to record their dreams and receive AI-powered interpretations using Claude.
 
 ## Features
 
@@ -17,7 +17,7 @@ A full-stack web application that allows users to record their dreams and receiv
 - **Backend**: Node.js, Express
 - **Database**: SQLite (better-sqlite3)
 - **Frontend**: HTML, CSS, Vanilla JavaScript
-- **AI**: Google Gemini API
+- **AI**: Anthropic Claude API
 
 ## Project Structure
 
@@ -44,15 +44,20 @@ npm install
 
 ### 2. Set Up Environment Variables
 
-Set these environment variables for the server:
+Create a `.env` file in the root directory:
 
-```text
-GEMINI_API_KEY=your_google_ai_studio_api_key
-GEMINI_MODEL=gemini-2.5-flash
-PORT=3001
+```bash
+cp .env.example .env
 ```
 
-Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey). Keep the key private.
+Edit `.env` and add your Anthropic API key:
+
+```
+ANTHROPIC_API_KEY=your_api_key_here
+PORT=3000
+```
+
+Get your API key from: https://console.anthropic.com/
 
 ### 3. Run the Application
 
@@ -66,7 +71,7 @@ Production mode:
 npm start
 ```
 
-The app will be available at `http://localhost:3001` by default.
+The app will be available at `http://localhost:3000`
 
 ## API Endpoints
 
@@ -94,11 +99,8 @@ Make sure your code is in a Git repository (GitHub, GitLab, etc.)
 
 ### 3. Add Environment Variables
 
-In the Render dashboard, open your Web Service's **Environment** settings and add:
-- `GEMINI_API_KEY`: Your Google Gemini API key
-- `GEMINI_MODEL`: `gemini-2.5-flash` (optional; this is the default)
-
-Do not commit the key or rely on a local `.env` file in Render; add it in the service's environment settings.
+In the Render dashboard, add:
+- `ANTHROPIC_API_KEY`: Your Anthropic API key
 
 ### 4. Deploy
 
